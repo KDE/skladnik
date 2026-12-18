@@ -62,21 +62,10 @@ int LevelMap::completedLevels() const
     return collection_->completedLevels();
 }
 
+// Manhattan distance metric.
 int LevelMap::distance(int x1, int y1, int x2, int y2)
 {
-    int d;
-
-    if (x2 > x1)
-        d = x2 - x1;
-    else
-        d = x1 - x2;
-
-    if (y2 > y1)
-        d += y2 - y1;
-    else
-        d += y1 - y2;
-
-    return d;
+    return abs(x1 - x2) + abs(y1 - y2);
 }
 
 bool LevelMap::step(int _x, int _y)
